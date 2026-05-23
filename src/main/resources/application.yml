@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: hangcai-backend
+  datasource:
+    driver-class-name: dm.jdbc.driver.DmDriver
+    url: jdbc:dm://127.0.0.1:5236/HANGCAI?schema=HANGCAI
+    username: HANGCAI
+    password: change-me
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  sql:
+    init:
+      mode: never
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.hangcai.**.entity
+  global-config:
+    db-config:
+      id-type: assign_uuid
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+
+hangcai:
+  jwt:
+    issuer: hangcai-backend
+    secret: replace-this-with-a-strong-secret-at-least-32-bytes
+    expire-hours: 168
+  admin:
+    default-password: admin123456
+
+wechat:
+  app-id: wx_change_me
+  app-secret: secret_change_me
+
+logging:
+  level:
+    com.hangcai: INFO
